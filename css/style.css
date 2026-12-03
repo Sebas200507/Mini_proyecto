@@ -1,0 +1,290 @@
+/* ===== Variables ===== */
+:root {
+  --primario: #4f7cff;
+  --primario-oscuro: #3a63e0;
+  --fondo-1: #eef2ff;
+  --fondo-2: #f5ecff;
+  --tarjeta: #ffffff;
+  --texto: #25273d;
+  --suave: #8a8da6;
+  --borde: #dde1f3;
+  --error: #e5484d;
+  --exito: #2f9e6e;
+  --radio: 14px;
+  --sombra: 0 10px 30px rgba(79, 124, 255, 0.15);
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: linear-gradient(150deg, var(--fondo-1), var(--fondo-2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Login y registro: tarjeta centrada verticalmente */
+body:has(> .contenedor:only-child) {
+  justify-content: center;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.7rem;
+  text-align: center;
+  color: var(--primario);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 24px 0 12px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--borde);
+  margin: 28px 0 0;
+}
+
+a {
+  color: var(--primario);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Tarjetas ===== */
+.contenedor,
+body > div:not(.contenedor) {
+  width: 100%;
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 28px;
+}
+
+.contenedor {
+  max-width: 400px;
+}
+
+/* Tarjeta de la encuesta (más ancha) */
+body > div:not(.contenedor) {
+  max-width: 760px;
+}
+
+/* Textos de la tarjeta de bienvenida */
+.contenedor p {
+  text-align: center;
+  color: var(--suave);
+}
+
+#bienvenida {
+  text-align: center;
+  color: var(--texto);
+}
+
+/* ===== Campos ===== */
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 13px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--texto);
+  background: #fff;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Espacio entre inputs sueltos (login / registro) */
+form > input {
+  margin-top: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--suave);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.2);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Mensajes de error de validación */
+small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--error);
+}
+
+small:empty {
+  display: none;
+}
+
+/* ===== Botones ===== */
+button {
+  padding: 11px 20px;
+  margin-top: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--primario);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--primario-oscuro);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Botones de login/registro ocupan todo el ancho */
+form > button[type="submit"]:only-of-type:last-child {
+  width: 100%;
+}
+
+/* Botón secundario (limpiar) */
+button[type="reset"] {
+  background: #eceefa;
+  color: var(--texto);
+  margin-left: 8px;
+}
+
+button[type="reset"]:hover {
+  background: #dfe3f7;
+}
+
+/* Cerrar sesión */
+#cerrarSesion {
+  display: block;
+  margin: 16px auto 0;
+  background: var(--error);
+}
+
+#cerrarSesion:hover {
+  background: #c93a3f;
+}
+
+/* ===== Encuesta ===== */
+fieldset {
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px 20px 8px;
+  margin: 0 0 18px;
+}
+
+legend {
+  padding: 0 10px;
+  font-weight: 700;
+  color: var(--primario);
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+form br {
+  display: none;
+}
+
+/* Mensaje de guardado */
+p[name="mensajeRegistro"] {
+  margin-top: 12px;
+  font-weight: 600;
+  color: var(--exito);
+}
+
+/* ===== Tabla de resultados ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+}
+
+th {
+  background: var(--primario);
+  color: #fff;
+}
+
+tbody tr:nth-child(even) {
+  background: #f7f8ff;
+}
+
+tbody td:first-child {
+  font-weight: 600;
+  width: 40%;
+}
+
+/* ===== Móvil ===== */
+@media (max-width: 520px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .contenedor,
+  body > div:not(.contenedor) {
+    padding: 20px 16px;
+  }
+
+  button[type="reset"] {
+    margin-left: 0;
+  }
+
+  button {
+    width: 100%;
+  }
+}

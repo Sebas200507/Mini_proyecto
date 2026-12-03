@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página de inicio</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Bienvenido</h1>
+        <h2 id="bienvenida"></h2>
+        <p>Has iniciado sesión correctamente.</p>
+        <button id="cerrarSesion">Cerrar sesión</button>
+
+    </div>
+
+    <div>
+        <h2>Encuesta sobre consumo de sustancias</h2>
+        <p>Formulario confidencial para conocer la situación y las necesidades de apoyo de la persona.</p>
+        <p>Los datos se guardan únicamente en este navegador. No incluyas información que permita identificarte.</p>
+
+        <form id="formularioConsumo">
+            <fieldset>
+                <legend>Información personal</legend>
+
+                <label>
+                    Nombre:
+                    <input type="text" name="nombre" autocomplete="off" required>
+                </label>
+                <br>
+
+                <label>
+                    Edad:
+                    <input type="number" name="edad" min="12" max="120" required>
+                </label>
+                <br>
+
+                <label>
+                    Identidad de género:
+                    <select name="genero" required>
+                        <option value="">Seleccione</option>
+                        <option value="Mujer">Mujer</option>
+                        <option value="Hombre">Hombre</option>
+                        <option value="No binaria">No binaria</option>
+                        <option value="Prefiere no decirlo">Prefiere no decirlo</option>
+                        <option value="Otra">Otra</option>
+                    </select>
+                </label>
+                <br>
+
+                <label>
+                    Ocupación o actividad principal:
+                    <input type="text" name="ocupacion" required>
+                </label>
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend>Información sobre el consumo</legend>
+
+                <label>
+                    Sustancia que consume con mayor frecuencia:
+                    <select name="sustanciaPrincipal" required>
+                        <option value="">Seleccione</option>
+                        <option value="Alcohol">Alcohol</option>
+                        <option value="Cannabis">Cannabis</option>
+                        <option value="Tabaco o nicotina">Tabaco o nicotina</option>
+                        <option value="Estimulantes">Estimulantes</option>
+                        <option value="Opioides">Opioides</option>
+                        <option value="Medicamentos sin fórmula">Medicamentos sin fórmula</option>
+                        <option value="Otra">Otra</option>
+                    </select>
+                </label>
+                <br>
+
+                <label>
+                    Otra sustancia (si aplica):
+                    <input type="text" name="otraSustancia" required>
+                </label>
+                <br>
+
+                <label>
+                    Edad en que inició el consumo:
+                    <input type="number" name="edadInicio" min="1" max="120" required>
+                </label>
+                <br>
+
+                <label>
+                    Frecuencia de consumo:
+                    <select name="frecuencia" required>
+                        <option value="">Seleccione</option>
+                        <option value="Diariamente">Diariamente</option>
+                        <option value="Varias veces por semana">Varias veces por semana</option>
+                        <option value="Una vez por semana">Una vez por semana</option>
+                        <option value="Varias veces al mes">Varias veces al mes</option>
+                        <option value="Ocasionalmente">Ocasionalmente</option>
+                    </select>
+                </label>
+                <br>
+
+                <label>
+                    Cantidad aproximada por ocasión:
+                    <input type="text" name="cantidad" required>
+                </label>
+                <br>
+
+                <label>
+                    Forma de consumo:
+                    <select name="viaConsumo" required>
+                        <option value="">Seleccione</option>
+                        <option value="Oral">Oral</option>
+                        <option value="Fumada o inhalada">Fumada o inhalada</option>
+                        <option value="Inyectada">Inyectada</option>
+                        <option value="Otra">Otra</option>
+                        <option value="Prefiere no decirlo">Prefiere no decirlo</option>
+                    </select>
+                </label>
+                <br>
+
+                <label>
+                    Fecha del último consumo:
+                    <input type="date" name="fechaUltimoConsumo" required>
+                </label>
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend>Salud y apoyo</legend>
+
+                <label>
+                    ¿Cómo ha afectado el consumo su salud o vida diaria?
+                    <textarea name="impactoSalud" rows="4" cols="40" required></textarea>
+                </label>
+                <br>
+
+                <label>
+                    ¿Ha recibido tratamiento o acompañamiento?
+                    <select name="tratamiento" required>
+                        <option value="">Seleccione</option>
+                        <option value="Sí, actualmente">Sí, actualmente</option>
+                        <option value="Sí, anteriormente">Sí, anteriormente</option>
+                        <option value="No">No</option>
+                        <option value="Prefiere no decirlo">Prefiere no decirlo</option>
+                    </select>
+                </label>
+                <br>
+
+                <label>
+                    ¿Cuenta con una red de apoyo?
+                    <select name="redApoyo" required>
+                        <option value="">Seleccione</option>
+                        <option value="Sí">Sí</option>
+                        <option value="No">No</option>
+                        <option value="No está seguro/a">No está seguro/a</option>
+                    </select>
+                </label>
+                <br>
+
+                <label>
+                    ¿Qué tipo de ayuda o acompañamiento le gustaría recibir?
+                    <textarea name="objetivoAyuda" rows="4" cols="40" required></textarea>
+                </label>
+            </fieldset>
+
+            <br>
+
+            <button type="submit">Guardar registro</button>
+            <button type="reset">Limpiar formulario</button>
+            <p name="mensajeRegistro" aria-live="polite"></p>
+        </form>
+
+        <hr>
+        <h3>Información registrada</h3>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody id="resultadoRegistro"></tbody>
+        </table>
+    </div>
+        
+    
+
+    <script src="js/inicio.js"></script>
+</body>
+</html>
